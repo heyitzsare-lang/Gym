@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X** PREMIUM FITNESS</title>
+    <!-- Premium Google Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Animation & Rendering Mechanics External Assets Stack -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <style>
+        /* ==========================================================================
+           1. CORE ARCHITECTURE VARIABLES & MECHANICAL RESET
+           ========================================================================== */
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F3E5AB;
+            --gold-dark: #AA7C11;
+            --black: #050505;
+            --dark-surface: #0E0E0E;
+            --dark-card: #141414;
+            --dark-border: #1F1F1F;
+            --text-primary: #FFFFFF;
+            --text-secondary: #A0A0A0;
+            --text-muted: #606060;
+            --font-display: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+            --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-snappy: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        body.light {
+            --black: #F5F5F7;
+            --dark-surface: #FFFFFF;
+            --dark-card: #F0F0F2;
+            --dark-border: #E5E5E7;
+            --text-primary: #111111;
+            --text-secondary: #444444;
+            --text-muted: #888888;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--black);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Custom Engineered Scrollbar mechanics */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--black);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--dark-border);
+            border-radius: 3px;
+            transition: var(--transition-snappy);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold);
+        }
+
+        /* Structural Container Constraint Layouts */
+        .premium-container {
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 4rem;
+        }
+
+        @media (max-width: 1024px) {
+            .premium-container { padding: 0 2rem; }
+        }
+
+        @media (max-width: 768px) {
+            .premium-container { padding: 0 1.5rem; }
+        }
+
+        /* Generic Core Structural Typographic Utilities */
+        .section-header {
+            text-align: center;
+            margin-bottom: 6rem;
+            position: relative;
+        }
+
+        .section-subtitle {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4em;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        @media (max-width: 768px) {
+            .section-header { margin-bottom: 4rem; }
+            .section-title { font-size: 2.5rem; }
+        }
+
+        /* ==========================================================================
+           2. INTERACTIVE LOADER OVERLAY DEPLOYMENT SYSTEM
+           ========================================================================== */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #050505;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            flex-direction: column;
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .loader-title {
+            font-family: var(--font-sans);
+            font-size: 2rem;
+            font-weight: 900;
+            color: #FFFFFF;
+            letter-spacing: 0.5em;
+            text-indent: 0.5em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .loader-title span {
+            color: var(--gold);
+        }
+
+        .loader-line {
+            width: 180px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loader-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: var(--gold);
+            animation: coreLoading 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes coreLoading {
+            0% { width: 0%; left: 0; }
+            50% { width: 100%; left: 0; }
+            100% { width: 100%; left: 0; }
+        }
+
+        /* ==========================================================================
+           3. NAVIGATION ARCHITECTURE (GLASS FILTERED TOPOLOGY)
+           ========================================================================== */
+        .glass-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 9000;
+            background: rgba(5, 5, 5, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--dark-border);
+            transition: var(--transition-smooth);
+        }
+
+        body.light .glass-nav {
+            background: rgba(245, 245, 247, 0.8);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 1.5rem 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: var(--font-sans);
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--text-primary);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: var(--transition-snappy);
+        }
+
+        .logo span {
+            color: var(--gold);
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            transition: var(--transition-snappy);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: var(--transition-snappy);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .theme-btn {
+            background: none;
+            border: 1px solid var(--dark-border);
+            color: var(--text-primary);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-snappy);
+        }
+
+        .theme-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Responsive Breakpoints for Nav Layout */
+        @media (max-width: 1150px) {
+            .nav-container { padding: 1.5rem 2rem; }
+            .nav-links { gap: 1.75rem; }
+        }
+
+        @media (max-width: 991px) {
+            .nav-links {
+                display: none;
+            }
+            .mobile-toggle {
+                display: block;
+            }
+        }
+
+        /* Mobile Flyout System CSS Layer */
+        .mobile-flyout {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 320px;
+            height: 100vh;
+            background: var(--dark-surface);
+            z-index: 9500;
+            border-left: 1px solid var(--dark-border);
+            padding: 6rem 3rem 3rem 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .mobile-flyout.active {
+            right: 0;
+        }
+
+        .mobile-flyout a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 1.25rem;
+            font-family: var(--font-display);
+            font-weight: 600;
+            transition: var(--transition-snappy);
+        }
+
+        .mobile-flyout a:hover {
+            color: var(--gold);
+            padding-left: 0.5rem;
+        }
+
+        /* ==========================================================================
+           4. MONOLITHIC VISUAL HERO STAGE BLOCK
+           ========================================================================== */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        #three-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(5,5,5,0.4) 0%, rgba(5,5,5,0.95) 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        body.light .hero-overlay {
+            background: linear-gradient(180deg, rgba(245,245,247,0.3) 0%, rgba(245,245,247,1) 100%);
+        }
+
+        .hero .premium-container {
+            position: relative;
+            z-index: 10;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 4rem;
+            width: 100%;
+        }
+
+        .hero-left {
+            max-width: 720px;
+        }
+
+        .hero-sub {
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5em;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: 6rem;
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+        }
+
+        .gold-text {
+            background: linear-gradient(135deg, #A67C1E 0%, #D4AF37 50%, #F3E5AB 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 3.5rem;
+            font-weight: 400;
+            max-width: 540px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .btn-gold {
+            display: inline-block;
+            padding: 1.25rem 3rem;
+            background: var(--gold);
+            color: #050505;
+            border: none;
+            border-radius: 0;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            cursor: pointer;
+            transition: var(--transition-snappy);
+            text-decoration: none;
+        }
+
+        .btn-gold:hover {
+            background: var(--text-primary);
+            color: var(--black);
+            transform: translateY(-2px);
+        }
+
+        .btn-glass {
+            display: inline-block;
+            padding: 1.25rem 3rem;
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--dark-border);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            cursor: pointer;
+            transition: var(--transition-snappy);
+            text-decoration: none;
+        }
+
+        .btn-glass:hover {
+            border-color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .hero-right {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-img-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 460px;
+            aspect-ratio: 0.75;
+            background: var(--dark-surface);
+            overflow: hidden;
+            border: 1px solid var(--dark-border);
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(110%);
+            transition: var(--transition-smooth);
+            transform: scale(1.02);
+        }
+
+        .hero-img-wrapper:hover .hero-image {
+            filter: grayscale(0%) contrast(100%);
+            transform: scale(1.05);
+        }
+
+        .floating-glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(212, 175, 55, 0.08);
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 4rem;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .scroll-line {
+            width: 40px;
+            height: 1px;
+            background: var(--text-muted);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gold);
+            animation: scrollLineAnim 2s infinite cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes scrollLineAnim {
+            0% { left: -100%; }
+            50% { left: 100%; }
+            100% { left: 100%; }
+        }
+
+        .scroll-text {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--text-muted);
+        }
+
+        /* Screen Media Rules for Hero Stage Layout */
+        @media (max-width: 1200px) {
+            .hero-title { font-size: 4.5rem; }
+        }
+
+        @media (max-width: 991px) {
+            .hero { height: auto; padding: 10rem 0 6rem 0; }
+            .hero .premium-container { grid-template-columns: 1fr; gap: 4rem; text-align: center; }
+            .hero-left { max-width: 100%; margin: 0 auto; }
+            .hero-desc { margin-left: auto; margin-right: auto; }
+            .hero-buttons { justify-content: center; }
+            .hero-right { order: -1; }
+            .scroll-indicator { display: none; }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title { font-size: 3.25rem; }
+            .hero-buttons { flex-direction: column; width: 100%; }
+            .btn-gold, .btn-glass { width: 100%; text-align: center; }
+        }
+
+        /* ==========================================================================
+           5. DATA INTEGRITY PERFORMANCE STATS
+           ========================================================================== */
+        .stats {
+            padding: 8rem 0;
+            background: var(--dark-surface);
+            border-top: 1px solid var(--dark-border);
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1;
+            margin-bottom: 0.75rem;
+        }
+
+        .stat-number span {
+            color: var(--gold);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 991px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 3rem; }
+        }
+
+        @media (max-width: 576px) {
+            .stats-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .stat-number { font-size: 3.25rem; }
+        }
+
+        /* ==========================================================================
+           6. MEMBERSHIP SECTION TIERS (RETAINING BRAND PARITY)
+           ========================================================================== */
+        .membership {
+            padding: 10rem 0;
+        }
+
+        .membership-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            align-items: stretch;
+        }
+
+        .membership-card {
+            background: var(--dark-surface);
+            border: 1px solid var(--dark-border);
+            padding: 4rem 3rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .membership-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: transparent;
+            transition: var(--transition-snappy);
+        }
+
+        .membership-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(254, 254, 254, 0.15);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+
+        body.light .membership-card:hover {
+            box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+        }
+
+        .membership-card.featured {
+            border-color: var(--gold-dark);
+            background: linear-gradient(180deg, #0E0E0E 0%, #121212 100%);
+        }
+
+        body.light .membership-card.featured {
+            background: #FFFFFF;
+        }
+
+        .membership-card.featured::before {
+            background: var(--gold);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 2rem;
+            right: 3rem;
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            border: 1px solid var(--gold-dark);
+            padding: 0.25rem 0.75rem;
+        }
+
+        .plan-name {
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .membership-card.featured .plan-name {
+            color: var(--gold);
+        }
+
+        .plan-price {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 3rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: baseline;
+        }
+
+        .plan-price span {
+            font-size: 1rem;
+            font-family: var(--font-sans);
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-left: 0.5rem;
+            letter-spacing: 0;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .plan-features li {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .plan-features li::before {
+            content: '—';
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .plan-btn {
+            width: 100%;
+            padding: 1.25rem;
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--dark-border);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            cursor: pointer;
+            margin-top: auto;
+            transition: var(--transition-snappy);
+        }
+
+        .membership-card:hover .plan-btn {
+            border-color: var(--text-primary);
+        }
+
+        .membership-card.featured .plan-btn {
+            background: var(--gold);
+            color: #050505;
+            border: none;
+        }
+
+        .membership-card.featured:hover .plan-btn {
+            background: var(--text-primary);
+            color: var(--black);
+        }
+
+        @media (max-width: 1024px) {
+            .membership-grid { grid-template-columns: 1fr; gap: 3rem; max-width: 500px; margin: 0 auto; }
+        }
+
+        /* ==========================================================================
+           7. PROGRAMS GRID LAYOUT SCHEDULING UNIT
+           ========================================================================== */
+        .programs {
+            padding: 10rem 0;
+            background: var(--dark-surface);
+            border-top: 1px solid var(--dark-border);
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            background: var(--dark-border);
+            border: 1px solid var(--dark-border);
+        }
+
+        body.light .programs-grid {
+            background: var(--dark-border);
+        }
+
+        .program-card {
+            background: var(--black);
+            padding: 5rem 4rem;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 420px;
+        }
+
+        .program-card:hover {
+            background: var(--dark-card);
+        }
+
+        .program-icon {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--gold);
+            font-style: italic;
+            margin-bottom: 3rem;
+        }
+
+        .program-title {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .program-desc {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 1024px) {
+            .programs-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .programs-grid { grid-template-columns: 1fr; }
+            .program-card { padding: 4rem 2.5rem; min-height: auto; }
+        }
+
+        /* ==========================================================================
+           8. TRAINERS ROSTER GRID (RETAINING BRAND PARITY)
+           ========================================================================== */
+        .trainers {
+            padding: 10rem 0;
+        }
+
+        .trainers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .trainer-card {
+            position: relative;
+        }
+
+        .trainer-img-container {
+            width: 100%;
+            aspect-ratio: 0.8;
+            background: var(--dark-surface);
+            overflow: hidden;
+            border: 1px solid var(--dark-border);
+            margin-bottom: 2rem;
+        }
+
+        .trainer-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: var(--transition-smooth);
+        }
+
+        .trainer-card:hover .trainer-img {
+            filter: grayscale(0%);
+            transform: scale(1.03);
+        }
+
+        .trainer-info h3 {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .trainer-info span {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--gold);
+        }
+
+        @media (max-width: 991px) {
+            .trainers-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+        }
+
+        @media (max-width: 640px) {
+            .trainers-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+        }
+
+        /* ==========================================================================
+           9. CUSTOM MASONRY TRANSFORMATION GALLERY
+           ========================================================================== */
+        .gallery {
+            padding: 10rem 0;
+            background: var(--dark-surface);
+            border-top: 1px solid var(--dark-border);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            background: var(--black);
+            border: 1px solid var(--dark-border);
+            aspect-ratio: 1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-item:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        /* Masonry Grid Spans Definition */
+        .gallery-item.col-6 { grid-column: span 6; aspect-ratio: 1.5; }
+        .gallery-item.col-3 { grid-column: span 3; }
+        .gallery-item.col-4 { grid-column: span 4; }
+        .gallery-item.col-8 { grid-column: span 8; aspect-ratio: 2; }
+
+        @media (max-width: 991px) {
+            .gallery-item.col-6, .gallery-item.col-3, .gallery-item.col-4, .gallery-item.col-8 {
+                grid-column: span 6;
+                aspect-ratio: 1;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .gallery-grid { display: flex; flex-direction: column; gap: 1rem; }
+            .gallery-item { aspect-ratio: 1 !important; }
+        }
+
+        /* ==========================================================================
+           10. NEWSLETTER & MINIMALIST UNDERLINE EMAIL CAPTURE
+           ========================================================================== */
+        .newsletter {
+            padding: 12rem 0;
+            position: relative;
+        }
+
+        .newsletter-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .newsletter-title {
+            font-family: var(--font-display);
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .newsletter-desc {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            margin-bottom: 4.5rem;
+            line-height: 1.7;
+        }
+
+        /* Minimalist Modern Underline Layout Structure */
+        .premium-input-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            max-width: 550px;
+            margin: 0 auto;
+            border-bottom: 1px solid var(--dark-border);
+            padding: 0.75rem 0;
+            transition: var(--transition-snappy);
+        }
+
+        .premium-input-box:focus-within {
+            border-bottom-color: var(--text-primary);
+        }
+
+        .premium-input-box input[type="email"] {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 1.15rem;
+            font-weight: 300;
+            padding: 0.5rem 0;
+            letter-spacing: 0.05em;
+        }
+
+        .premium-input-box input[type="email"]::placeholder {
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .premium-submit-btn {
+            background: transparent;
+            border: none;
+            color: var(--gold);
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            transition: var(--transition-snappy);
+        }
+
+        .premium-submit-btn:hover {
+            color: var(--text-primary);
+            transform: translateX(3px);
+        }
+
+        @media (max-width: 768px) {
+            .newsletter-title { font-size: 2.75rem; }
+            .premium-input-box { flex-direction: column; align-items: flex-start; gap: 1.5rem; border: none; padding: 0; }
+            .premium-input-box input[type="email"] { width: 100%; border-bottom: 1px solid var(--dark-border); padding-bottom: 1rem; }
+            .premium-submit-btn { padding: 0; }
+        }
+
+        /* ==========================================================================
+           11. TERMINAL ALPHABETIC CONTACT MATRICES & MAP STAGE
+           ========================================================================== */
+        .contact {
+            padding: 10rem 0 6rem 0;
+            border-top: 1px solid var(--dark-border);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: start;
+        }
+
+        .contact-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 4.5rem;
+        }
+
+        .contact-block-label {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .contact-block-value {
+            font-family: var(--font-display);
+            font-size: 2.25rem;
+            font-weight: 400;
+            line-height: 1.4;
+            color: var(--text-primary);
+            text-decoration: none;
+            word-break: break-word;
+            transition: var(--transition-snappy);
+        }
+
+        a.contact-block-value:hover {
+            color: var(--gold);
+        }
+
+        /* Visual highlighting animation layout style for targeting plan redirection */
+        .contact-block-value.highlight-target {
+            color: var(--gold);
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .map-stage {
+            width: 100%;
+            height: 550px;
+            background: var(--dark-surface);
+            border: 1px solid var(--dark-border);
+            filter: grayscale(100%) invert(90%) contrast(120%);
+            transition: var(--transition-smooth);
+        }
+
+        body.light .map-stage {
+            filter: grayscale(100%) contrast(100%);
+        }
+
+        .map-stage:hover {
+            filter: grayscale(0%) invert(0%) contrast(100%);
+        }
+
+        @media (max-width: 1024px) {
+            .contact-grid { grid-template-columns: 1fr; gap: 5rem; }
+            .map-stage { height: 400px; }
+        }
+
+        /* ==========================================================================
+           12. SYSTEMIC PRODUCTION FOOTER TERMINATION
+           ========================================================================== */
+        .footer {
+            background: var(--black);
+            padding: 6rem 0 3rem 0;
+            border-top: 1px solid var(--dark-border);
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.5fr repeat(3, 1fr);
+            gap: 4rem;
+            margin-bottom: 6rem;
+        }
+
+        .footer-branding h2 {
+            font-family: var(--font-sans);
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-branding h2 span {
+            color: var(--gold);
+            font-weight: 400;
+        }
+
+        .footer-branding p {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            max-width: 320px;
+        }
+
+        .footer-column h4 {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-primary);
+            margin-bottom: 1.75rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-column ul li a, .footer-column ul li span {
+            text-decoration: none;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            transition: var(--transition-snappy);
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--gold);
+        }
+
+        .footer-divider {
+            border: none;
+            height: 1px;
+            background: var(--dark-border);
+            margin-bottom: 2.5rem;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+        }
+
+        @media (max-width: 991px) {
+            .footer-top { grid-template-columns: repeat(2, 1fr); gap: 3rem; }
+        }
+
+        @media (max-width: 576px) {
+            .footer-top { grid-template-columns: 1fr; gap: 3rem; }
+            .footer-bottom { flex-direction: column; gap: 1.5rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================================================
+       LOADER STAGE
+       ========================================================================== -->
+    <div id="loader">
+        <h1 class="loader-title">X** <span>PREMIUM</span></h1>
+        <div class="loader-line">
+            <div class="loader-fill"></div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+       NAVIGATION LAYER
+       ========================================================================== -->
+    <nav class="glass-nav">
+        <div class="nav-container">
+            <a href="#" class="logo">X** <span>PREMIUM</span></a>
+            
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#membership">Membership</a>
+                <a href="#trainers">Trainers</a>
+                <a href="#programs">Programs</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="theme-btn" id="themeToggle" aria-label="Toggle Theme Mode">
+                    ✦
+                </button>
+                <button class="mobile-toggle" id="mobileMenuOpen" aria-label="Open Mobile Menu">
+                    ☰
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MOBILE NAVIGATION FLYOUT PANELS -->
+    <div class="mobile-flyout" id="mobileFlyoutMenu">
+        <a href="#home">Home</a>
+        <a href="#membership">Membership</a>
+        <a href="#trainers">Trainers</a>
+        <a href="#programs">Programs</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <!-- ==========================================================================
+       HERO MAIN VISUAL COMPONENT
+       ========================================================================== -->
+    <section class="hero" id="home">
+        <div id="three-container"></div>
+        <div class="hero-overlay"></div>
+        
+        <div class="premium-container">
+            <div class="hero-left">
+                <span class="hero-sub">TRAIN LIKE A LEGEND</span>
+                <h1 class="hero-title">
+                    BUILD 
+                    <span class="gold-text">GREATNESS</span>
+                </h1>
+                <p class="hero-desc">
+                    Welcome to X** Premium. No gimmicks, no metrics shortcuts. Just pure high-tier, results-driven physical preparation architecture designed for those who command the best.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#membership" class="btn-gold">JOIN NOW</a>
+                    <a href="#programs" class="btn-glass">EXPLORE</a>
+                </div>
+            </div>
+            
+            <div class="hero-right">
+                <div class="floating-glow"></div>
+                <div class="hero-img-wrapper">
+                    <img class="hero-image" src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e" alt="Premium Fitness Athletic Training">
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="scroll-line"></div>
+            <span class="scroll-text">SCROLL DOWN</span>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       DATA STATISTICS PANEL
+       ========================================================================== -->
+    <section class="stats">
+        <div class="premium-container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" data-target="15000">0</div>
+                    <div class="stat-label">Active Members</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="75">0</div>
+                    <div class="stat-label">Elite Coaches</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="120">0</div>
+                    <div class="stat-label">Global Standards</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="24">0</div>
+                    <div class="stat-label">Access Hours</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       MEMBERSHIP TIERS ARCHITECTURE
+       ========================================================================== -->
+    <section class="membership" id="membership">
+        <div class="premium-container">
+            <div class="section-header">
+                <span class="section-subtitle">MEMBERSHIP ARCHITECTURE</span>
+                <h2 class="section-title">CHOOSE YOUR PATH</h2>
+            </div>
+
+            <div class="membership-grid">
+                <!-- CARD 1 -->
+                <div class="membership-card">
+                    <h3 class="plan-name">ESSENTIAL</h3>
+                    <div class="plan-price">₹4,500<span>/ mo</span></div>
+                    <ul class="plan-features">
+                        <li>Full Facility Access</li>
+                        <li>Locker Allocation</li>
+                        <li>Cardio Zone Suite</li>
+                        <li>Initial Biomechanical Assessment</li>
+                        <li>Digital Community Entry</li>
+                    </ul>
+                    <button class="plan-btn dynamic-plan-trigger" data-plan="ESSENTIAL">SELECT PLAN</button>
+                </div>
+
+                <!-- CARD 2 (FEATURED) -->
+                <div class="membership-card featured">
+                    <span class="card-badge">MOST POPULAR</span>
+                    <h3 class="plan-name">PREMIUM</h3>
+                    <div class="plan-price">₹8,500<span>/ mo</span></div>
+                    <ul class="plan-features">
+                        <li>Unrestricted Global Access</li>
+                        <li>Personal Tier-1 Coach Assignment</li>
+                        <li>Targeted Biometrics Planning</li>
+                        <li>Advanced Diagnostics Scanning</li>
+                        <li>Premium Specialized Classes</li>
+                    </ul>
+                    <button class="plan-btn dynamic-plan-trigger" data-plan="PREMIUM">SELECT PLAN</button>
+                </div>
+
+                <!-- CARD 3 -->
+                <div class="membership-card">
+                    <h3 class="plan-name">ELITE VIP</h3>
+                    <div class="plan-price">₹15,000<span>/ mo</span></div>
+                    <ul class="plan-features">
+                        <li>Private VIP Lounge Lounge</li>
+                        <li>Master Coach Direct Allocation</li>
+                        <li>Metabolic & Nutrition Tracking</li>
+                        <li>Priority Space Reservations</li>
+                        <li>Unlimited Session Configurations</li>
+                    </ul>
+                    <button class="plan-btn dynamic-plan-trigger" data-plan="ELITE VIP">SELECT PLAN</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       PROGRAMS MANAGEMENT MATRIX
+       ========================================================================== --> 
+    <section class="programs" id="programs">
+        <div class="premium-container">
+            <div class="section-header">
+                <span class="section-subtitle">ELITE BLUEPRINTS</span>
+                <h2 class="section-title">THE TRAINING TRACKS</h2>
+            </div>
+
+            <div class="programs-grid">
+                <div class="program-card">
+                    <div class="program-icon">I</div>
+                    <div>
+                        <h3 class="program-title">STRENGTH</h3>
+                        <p class="program-desc">Focus on heavy progressive loading vectors engineered to compound raw absolute force density.</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">II</div>
+                    <div>
+                        <h3 class="program-title">HYPERTROPHY</h3>
+                        <p class="program-desc">Systematic muscular volume training tailored precisely for aesthetic definition and skeletal muscle mass.</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">III</div>
+                    <div>
+                        <h3 class="program-title">METCON</h3>
+                        <p class="program-desc">High-intensity metabolic conditioning configurations optimizing cardiovascular processing limitations.</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">IV</div>
+                    <div>
+                        <h3 class="program-title">OLYMPIC</h3>
+                        <p class="program-desc">Technical ballistic mechanics covering complex cleaning, jerking, and snatch variants for raw speed output.</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">V</div>
+                    <div>
+                        <h3 class="program-title">CALISTHENICS</h3>
+                        <p class="program-desc">Bodyweight levers and relative strength engineering designed to forge immense functional control.</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">VI</div>
+                    <div>
+                        <h3 class="program-title">RECOVERY</h3>
+                        <p class="program-desc">Advanced proactive mobility protocols and soft tissue decompression routines ensuring physical resilience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       TRAINERS DISPLAY
+       ========================================================================== -->
+    <section class="trainers" id="trainers">
+        <div class="premium-container">
+            <div class="section-header">
+                <span class="section-subtitle">MASTER COACHES</span>
+                <h2 class="section-title">ELITE INSTRUCTORS</h2>
+            </div>
+
+            <div class="trainers-grid">
+                <!-- TRAINER 1 -->
+                <div class="trainer-card">
+                    <div class="trainer-img-container">
+                        <img class="trainer-img" src="https://images.unsplash.com/photo-1567013127542-490d757e51fc" alt="Marcus Vance">
+                    </div>
+                    <div class="trainer-info">
+                        <h3>Marcus Vance</h3>
+                        <span>Kinematics & Strength Coach</span>
+                    </div>
+                </div>
+                <!-- TRAINER 2 -->
+                <div class="trainer-card">
+                    <div class="trainer-img-container">
+                        <img class="trainer-img" src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd" alt="Sarah Jenkins">
+                    </div>
+                    <div class="trainer-info">
+                        <h3>Sarah Jenkins</h3>
+                        <span>Physiology & Hypertrophy Specialist</span>
+                    </div>
+                </div>
+                <!-- TRAINER 3 -->
+                <div class="trainer-card">
+                    <div class="trainer-img-container">
+                        <img class="trainer-img" src="https://images.unsplash.com/photo-1534367610401-9f5ed68180aa" alt="Alex Thorne">
+                    </div>
+                    <div class="trainer-info">
+                        <h3>Alex Thorne</h3>
+                        <span>Metabolic Performance Director</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       TRANSFORMATION GALLERY DESIGN
+       ========================================================================== -->
+    <section class="gallery" id="gallery">
+        <div class="premium-container">
+            <div class="section-header">
+                <span class="section-subtitle">TRANSFORMATIONS</span>
+                <h2 class="section-title">REAL RESULTS FROM REAL NUMBERS</h2>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item col-6">
+                    <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a" alt="Transformation Phase 1">
+                </div>
+                <div class="gallery-item col-3">
+                    <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b" alt="Transformation Phase 2">
+                </div>
+                <div class="gallery-item col-3">
+                    <img src="https://images.unsplash.com/photo-1546483875-ad9014c88eba" alt="Transformation Phase 3">
+                </div>
+                <div class="gallery-item col-3">
+                    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438" alt="Transformation Phase 4">
+                </div>
+                <div class="gallery-item col-3">
+                    <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61" alt="Transformation Phase 5">
+                </div>
+                <div class="gallery-item col-6">
+                    <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e" alt="Transformation Phase 6">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       MINIMAL NEWSLETTER INPUT LAYER
+       ========================================================================== -->
+    <section class="newsletter">
+        <div class="premium-container">
+            <div class="newsletter-wrapper">
+                <h2 class="newsletter-title">SECURE ACCESS</h2>
+                <p class="newsletter-desc">Register your parameters for immediate induction notices, customized athletic schedules, and priority membership openings.</p>
+                
+                <form class="premium-input-box" onsubmit="event.preventDefault();">
+                    <input type="email" placeholder="Enter email address" required aria-label="Email Address Field">
+                    <button type="submit" class="premium-submit-btn">SUBSCRIBE</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       CONTACT MECHANICS MAP STAGE
+       ========================================================================== -->
+    <section class="contact" id="contact">
+        <div class="premium-container">
+            <div class="section-header">
+                <span class="section-subtitle">COMMUNICATION VECTOR</span>
+                <h2 class="section-title">CONNECT WITH X**</h2>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-meta">
+                    <div>
+                        <span class="contact-block-label">Headquarters Location</span>
+                        <div class="contact-block-value">72 Premium Avenue, Institutional Block, Chennai, India</div>
+                    </div>
+                    <div>
+                        <span class="contact-block-label">Direct Voice Routing</span>
+                        <a href="tel:+914429810344" class="contact-block-value" id="voiceTarget">Phone: +91 (44) 2981-0344</a>
+                    </div>
+                    <div>
+                        <span class="contact-block-label">Secure Electronic Mail</span>
+                        <a href="mailto:concierge@xpremiumpitch.com" class="contact-block-value" id="emailTarget">Email: concierge@xpremiumpitch.com</a>
+                    </div>
+                </div>
+
+                <div>
+                    <iframe 
+                        class="map-stage"
+                        src="https://www.google.com/maps?q=Chennai&output=embed" 
+                        style="border:0;" 
+                        loading="lazy" 
+                        title="X Premium Gym Location Framework Map">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       PRODUCTION COMPONENT FOOTER CLOSURE
+       ========================================================================== -->
+    <footer class="footer">
+        <div class="premium-container">
+            <div class="footer-top">
+                <div class="footer-branding">
+                    <h2>X** <span>PREMIUM</span></h2>
+                    <p>Uncompromising training fields engineered for complete structural transformations and peak biomechanical outputs.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>DIRECTORY</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#membership">Membership</a></li>
+                        <li><a href="#trainers">Trainers</a></li>
+                        <li><a href="#programs">Programs</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>PROGRAM PATHS</h4>
+                    <ul>
+                        <li><span>Strength Matrices</span></li>
+                        <li><span>Hypertrophy Plans</span></li>
+                        <li><span>Metabolic Outlines</span></li>
+                        <li><span>Olympic Systems</span></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>NETWORKS</h4>
+                    <ul>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">YouTube</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="footer-divider">
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 X** PREMIUM FITNESS. All Performance Architecture Reserved.</p>
+                <p>Designed for Ultimate Metric Transparency.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+       INTERACTIVE RUNTIME SCRIPT HOOKS
+       ========================================================================== -->
+    <script>
+        // Execution of Loader Interceptor Timeout
+        window.addEventListener("load", () => {
+            const loader = document.getElementById("loader");
+            setTimeout(() => {
+                loader.style.opacity = "0";
+                setTimeout(() => {
+                    loader.style.display = "none";
+                    executeStatsCounter();
+                }, 800);
+            }, 1800);
+        });
+
+        // Theme Variant Controller Setup
+        const themeToggle = document.getElementById("themeToggle");
+        themeToggle.addEventListener("click", () => {
+            document.body.classList.toggle("light");
+        });
+
+        // Responsive Sidebar Navigation Architecture Hooks
+        const mobileToggle = document.getElementById("mobileMenuOpen");
+        const mobileMenu = document.getElementById("mobileFlyoutMenu");
+        
+        mobileToggle.addEventListener("click", (e) => {
+            e.stopPropagation();
+            mobileMenu.classList.toggle("active");
+            mobileToggle.innerHTML = mobileMenu.classList.contains("active") ? "✕" : "☰";
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!mobileMenu.contains(e.target) && e.target !== mobileToggle) {
+                mobileMenu.classList.remove("active");
+                mobileToggle.innerHTML = "☰";
+            }
+        });
+
+        // Close menu on selecting item anchor links
+        document.querySelectorAll(".mobile-flyout a").forEach(link => {
+            link.addEventListener("click", () => {
+                mobileMenu.classList.remove("active");
+                mobileToggle.innerHTML = "☰";
+            });
+        });
+
+        // NEW: MEMBERSHIP PLAN TO CONTACT INTERACTION LOGIC
+        document.querySelectorAll('.dynamic-plan-trigger').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const targetedPlanName = this.getAttribute('data-plan');
+                
+                // 1. Smoothly scroll directly to the contact panel block
+                document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+                
+                // 2. Fire alert popup indicating specific plan interest guidance layout
+                setTimeout(() => {
+                    alert(`To initialize your ${targetedPlanName} induction system, please contact here!`);
+                    
+                    // 3. Highlight the raw letter metrics elements momentarily
+                    const voiceEl = document.getElementById('voiceTarget');
+                    const emailEl = document.getElementById('emailTarget');
+                    
+                    voiceEl.classList.add('highlight-target');
+                    emailEl.classList.add('highlight-target');
+                    
+                    setTimeout(() => {
+                        voiceEl.classList.remove('highlight-target');
+                        emailEl.classList.remove('highlight-target');
+                    }, 2500);
+                }, 800);
+            });
+        });
+
+        // Abstract Mathematical Three.js Visual Stage Logic 
+        const container = document.getElementById("three-container");
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        // Abstract Wireframe Torus Geometry Implementation
+        const geometry = new THREE.TorusGeometry(12, 2.5, 12, 64);
+        const material = new THREE.MeshBasicMaterial({
+            color: 0xD4AF37,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.35
+        });
+        const meshSystem = new THREE.Mesh(geometry, material);
+        scene.add(meshSystem);
+
+        camera.position.z = 28;
+
+        function renderEngineLoop() {
+            requestAnimationFrame(renderEngineLoop);
+            meshSystem.rotation.x += 0.0015;
+            meshSystem.rotation.y += 0.0025;
+            renderer.render(scene, camera);
+        }
+        renderEngineLoop();
+
+        // Responsive Aspect Calibration on Window Resizing
+        window.addEventListener("resize", () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Micro Numerical Animation Engine Trigger
+        function executeStatsCounter() {
+            const numbers = document.querySelectorAll(".stat-number");
+            numbers.forEach(num => {
+                const limit = parseInt(num.getAttribute("data-target"), 10);
+                let current = 0;
+                const incrementalRatio = limit / 100;
+                const counterInterval = setInterval(() => {
+                    current += incrementalRatio;
+                    if (current >= limit) {
+                        num.innerHTML = limit.toLocaleString() + (limit === 24 ? "" : "+");
+                        clearInterval(counterInterval);
+                    } else {
+                        num.innerHTML = Math.floor(current).toLocaleString() + "+";
+                    }
+                }, 15);
+            });
+        }
+
+        // GSAP Core Visual Sequence Integration
+        gsap.from(".hero-sub", { y: 30, opacity: 0, duration: 1, ease: "power4.out", delay: 2.2 });
+        gsap.from(".hero-title", { y: 50, opacity: 0, duration: 1.2, ease: "power4.out", delay: 2.4 });
+        gsap.from(".hero-desc", { y: 30, opacity: 0, duration: 1.2, ease: "power4.out", delay: 2.6 });
+        gsap.from(".hero-buttons", { y: 20, opacity: 0, duration: 1.2, ease: "power4.out", delay: 2.8 });
+        gsap.from(".hero-img-wrapper", { scale: 0.95, opacity: 0, duration: 1.5, ease: "power4.out", delay: 2.4 });
+    </script>
+</body>
+</html>
